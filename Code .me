@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>এগ্রো ও হার্ডওয়্যার স্টোর</title>
+    <style>
+        /* ডিজাইন ও থিম */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background-color: #f4f1ea; color: #333; }
+        header { background-color: #2d5a27; color: white; padding: 25px; text-align: center; }
+        .container { max-width: 1100px; margin: auto; padding: 20px; }
+        
+        /* প্রোডাক্ট গ্রিড */
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .product-card { background: white; border-radius: 12px; padding: 20px; border: 1px solid #d2b48c; text-align: center; transition: 0.3s; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+        .product-card img { max-width: 100%; border-radius: 8px; height: 220px; object-fit: contain; background: #f9f9f9; }
+        
+        /* বাটন ও টেক্সট */
+        .order-btn { background-color: #25d366; color: white; border: none; padding: 12px 25px; border-radius: 30px; cursor: pointer; font-weight: bold; text-decoration: none; display: inline-block; margin-top: 15px; }
+        .order-btn:hover { background-color: #128c7e; }
+        .price { color: #8b4513; font-weight: bold; font-size: 1.3em; margin: 10px 0; }
+        .category-tag { background: #e8f5e9; color: #2d5a27; padding: 4px 12px; border-radius: 15px; font-size: 0.9em; display: inline-block; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>মিরাকেল এগ্রো ও হার্ডওয়্যার</h1>
+    <p>উন্নত মানের সার এবং শেলটেক শিরিষ কাগজের ডিস্ট্রিবিউশন পয়েন্ট</p>
+</header>
+
+<div class="container">
+    <div class="product-grid" id="product-list">
+        </div>
+</div>
+
+<script>
+    // ১. আপনার নতুন প্রোডাক্ট লিস্ট (ছবি অনুযায়ী আপডেট করা)
+    const products = [
+        {
+            name: "মিরাকেল গ্রোথ (বোরন মিশ্রণ)",
+            category: "সার (Agriculture)",
+            price: "৮০০/-",
+            image: "https://via.placeholder.com/300?text=Miracle+Growth", 
+            desc: "গাছের বৃদ্ধি, পুষ্টি ও অধিক ফলনের জন্য ৮টি অপরিহার্য উপাদান সমৃদ্ধ অণুখাদ্য।"
+        },
+        {
+            name: "শেলটেক শিরিষ কাগজ (P100)",
+            category: "হার্ডওয়্যার (Sheltech)",
+            price: "৩৫/-",
+            image: "https://via.placeholder.com/300?text=Sheltech+P100",
+            desc: "মাঝারি খসখসে কাজের জন্য উচ্চমানের ইউরোপিয়ান প্রযুক্তির শিরিষ কাগজ।"
+        },
+        {
+            name: "শেলটেক শিরিষ কাগজ (P120)",
+            category: "হার্ডওয়্যার (Sheltech)",
+            price: "৩০/-",
+            image: "https://via.placeholder.com/300?text=Sheltech+P120",
+            desc: "ফিনিশিং ও মসৃণ করার কাজে উপযোগী সেরা মানের স্যান্ডপেপার।"
+        }
+    ];
+
+    const whatsappNumber = "8801322287303";
+    const container = document.getElementById('product-list');
+
+    // ২. লুপ চালিয়ে কার্ডগুলো তৈরি করা
+    products.forEach(p => {
+        const text = `হ্যালো, আমি এই পণ্যটি অর্ডার করতে চাই:%0A- নাম: ${p.name}%0A- ক্যাটাগরি: ${p.category}%0A- মূল্য: ${p.price}`;
+        const link = `https://wa.me/${whatsappNumber}?text=${text}`;
+
+        container.innerHTML += `
+            <div class="product-card">
+                <span class="category-tag">${p.category}</span>
+                <img src="${p.image}" alt="${p.name}">
+                <h3>${p.name}</h3>
+                <p style="font-size: 0.9em; color: #666;">${p.desc}</p>
+                <p class="price">দাম: ${p.price}</p>
+                <a href="${link}" class="order-btn" target="_blank">অর্ডার করুন (WhatsApp)</a>
+            </div>
+        `;
+    });
+</script>
+
+</body>
+</html>
